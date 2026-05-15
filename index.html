@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paw & Purr 寵物生活館</title>
+  <style>
+    :root {
+      --ink: #25313b;
+      --muted: #64707c;
+      --line: #dce6e7;
+      --paper: #fffdf8;
+      --mint: #62b7a5;
+      --mint-dark: #2d7f74;
+      --coral: #ef7f67;
+      --sun: #f3c86d;
+      --blue: #7aa7d9;
+      --cream: #f8f3e8;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(37, 49, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(220, 230, 231, 0.9);
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--mint-dark);
+      box-shadow: 0 8px 18px rgba(45, 127, 116, 0.25);
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      color: var(--mint-dark);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--white);
+      background: var(--coral);
+      font: inherit;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(239, 127, 103, 0.24);
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: stretch;
+      background:
+        linear-gradient(90deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 253, 248, 0.92) 36%, rgba(255, 253, 248, 0.5) 62%, rgba(255, 253, 248, 0.1) 100%),
+        url("assets/pet-shop-hero.png") center right / cover no-repeat;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 88px 0 54px;
+      display: grid;
+      align-content: center;
+      gap: 32px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--mint-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 520px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .stat {
+      min-height: 96px;
+      padding: 18px;
+      border: 1px solid rgba(220, 230, 231, 0.9);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 24px rgba(37, 49, 59, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 440px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service,
+    .product,
+    .review,
+    .booking,
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(37, 49, 59, 0.06);
+    }
+
+    .service {
+      min-height: 238px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #e8f5f2;
+      color: var(--mint-dark);
+      font-size: 26px;
+    }
+
+    .service:nth-child(2) .icon {
+      background: #fff1ec;
+      color: var(--coral);
+    }
+
+    .service:nth-child(3) .icon {
+      background: #fff7df;
+      color: #a87614;
+    }
+
+    .service:nth-child(4) .icon {
+      background: #edf4ff;
+      color: #3e73a7;
+    }
+
+    .service h3,
+    .product h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .service p,
+    .product p,
+    .review p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .band {
+      background: linear-gradient(180deg, #eff8f5 0%, #fffdf8 100%);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      overflow: hidden;
+    }
+
+    .product-visual {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      font-size: 76px;
+    }
+
+    .product:nth-child(2) .product-visual {
+      background: #eaf4ff;
+    }
+
+    .product:nth-child(3) .product-visual {
+      background: #fff0ea;
+    }
+
+    .product-body {
+      padding: 22px;
+    }
+
+    .price-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      color: var(--mint-dark);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: #f6e4a8;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .booking {
+      padding: 28px;
+    }
+
+    .booking h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.12;
+    }
+
+    .booking p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: var(--paper);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .visit-card {
+      min-height: 100%;
+      padding: 32px;
+      display: grid;
+      align-content: space-between;
+      gap: 24px;
+      border-radius: 8px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--mint-dark), #335c78);
+      box-shadow: var(--shadow);
+    }
+
+    .visit-card h3 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .hours {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review {
+      padding: 24px;
+    }
+
+    .stars {
+      color: #d89b19;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .review strong {
+      display: block;
+      margin-top: 18px;
+    }
+
+    .contact-panel {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .contact-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .contact-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      background: #21313a;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        min-height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 253, 248, 0.78) 46%, rgba(255, 253, 248, 0.92) 100%),
+          url("assets/pet-shop-hero.png") center top / cover no-repeat;
+      }
+
+      .hero-inner {
+        min-height: 760px;
+        padding: 74px 0 38px;
+        align-content: end;
+      }
+
+      .quick-stats,
+      .service-grid,
+      .product-grid,
+      .booking-layout,
+      .review-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav,
+      .wrap,
+      .hero-inner {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .brand span:last-child {
+        max-width: 150px;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      .hero-inner {
+        min-height: 700px;
+      }
+
+      .hero-copy p {
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      footer .wrap {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#home" aria-label="Paw & Purr 首頁">
+        <span class="brand-mark">🐾</span>
+        <span>Paw & Purr 寵物生活館</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">服務</a>
+        <a href="#products">精選商品</a>
+        <a href="#booking">預約</a>
+        <a href="#contact">聯絡</a>
+      </div>
+      <a class="btn" href="#booking">立即預約</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-label="寵物店主視覺">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">日常照護、洗澡美容、安心補給</p>
+          <h1>給毛孩舒服的一天</h1>
+          <p>從幼犬幼貓到熟齡毛孩，我們用溫柔的照護流程、精選食品與清爽店內環境，陪牠們維持漂亮、健康、好心情。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#booking">預約美容</a>
+            <a class="btn secondary" href="#products">查看商品</a>
+          </div>
+        </div>
+        <div class="quick-stats reveal" aria-label="店鋪特色">
+          <div class="stat">
+            <strong>4.9/5</strong>
+            <span>顧客平均評分</span>
+          </div>
+          <div class="stat">
+            <strong>30+</strong>
+            <span>天然飼料與零食品牌</span>
+          </div>
+          <div class="stat">
+            <strong>1 對 1</strong>
+            <span>美容前毛況評估</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>日常需要，一站備齊</h2>
+          <p>乾淨、透明、可預期的照護體驗，讓毛孩每一次進店都更放鬆。</p>
+        </div>
+        <div class="service-grid">
+          <article class="service reveal">
+            <div>
+              <div class="icon" aria-hidden="true">✂</div>
+              <h3>洗澡美容</h3>
+              <p>基礎洗澡、修剪、梳毛、指甲與耳道清潔，依毛況調整洗護品。</p>
+            </div>
+            <strong>NT$ 699 起</strong>
+          </article>
+          <article class="service reveal">
+            <div>
+              <div class="icon" aria-hidden="true">❤</div>
+              <h3>健康補給</h3>
+              <p>依年齡、體型與敏感狀況推薦保健品，補充關節、皮毛與腸胃需求。</p>
+            </div>
+            <strong>專人諮詢</strong>
+          </article>
+          <article class="service reveal">
+            <div>
+              <div class="icon" aria-hidden="true">◈</div>
+              <h3>零食與玩具</h3>
+              <p>低負擔肉乾、益智玩具、耐咬用品，讓陪伴時間更有品質。</p>
+            </div>
+            <strong>每週新品</strong>
+          </article>
+          <article class="service reveal">
+            <div>
+              <div class="icon" aria-hidden="true">⌂</div>
+              <h3>短時安親</h3>
+              <p>外出辦事也安心，獨立休息區搭配定時巡看，維持舒適節奏。</p>
+            </div>
+            <strong>需提前預約</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>本月精選</h2>
+          <p>挑選成分清楚、適口性高、適合日常使用的毛孩用品。</p>
+        </div>
+        <div class="product-grid">
+          <article class="product reveal">
+            <div class="product-visual" aria-hidden="true">🥣</div>
+            <div class="product-body">
+              <h3>無穀低敏鮮肉糧</h3>
+              <p>以單一肉源為主，適合腸胃敏感或正在換糧的毛孩。</p>
+              <div class="price-row">
+                <span class="price">NT$ 980</span>
+                <span class="pill">熱銷</span>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product-visual" aria-hidden="true">🧴</div>
+            <div class="product-body">
+              <h3>燕麥舒緩洗毛精</h3>
+              <p>溫和清潔，洗後蓬鬆不乾澀，適合日常居家洗護。</p>
+              <div class="price-row">
+                <span class="price">NT$ 520</span>
+                <span class="pill">敏感肌</span>
+              </div>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product-visual" aria-hidden="true">🧸</div>
+            <div class="product-body">
+              <h3>嗅聞益智玩具</h3>
+              <p>增加探索時間，消耗精力，也能幫助分離焦慮的訓練。</p>
+              <div class="price-row">
+                <span class="price">NT$ 390</span>
+                <span class="pill">新到貨</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="wrap booking-layout">
+        <aside class="visit-card reveal">
+          <div>
+            <p class="eyebrow" style="color: #d8fff4;">歡迎來店</p>
+            <h3>預約後，我們會先確認毛孩狀況與服務時間。</h3>
+          </div>
+          <ul class="hours" aria-label="營業時間">
+            <li><span>週一至週五</span><strong>11:00 - 21:00</strong></li>
+            <li><span>週六至週日</span><strong>10:00 - 20:00</strong></li>
+            <li><span>國定假日</span><strong>依公告調整</strong></li>
+          </ul>
+        </aside>
+        <div class="booking reveal">
+          <h2>預約服務</h2>
+          <p>留下基本資料，我們會在營業時間內與你確認細節。</p>
+          <form class="form" id="bookingForm">
+            <div class="field">
+              <label for="name">你的姓名</label>
+              <input id="name" name="name" type="text" placeholder="王小美" required>
+            </div>
+            <div class="field">
+              <label for="phone">聯絡電話</label>
+              <input id="phone" name="phone" type="tel" placeholder="0912-345-678" required>
+            </div>
+            <div class="field">
+              <label for="service">想預約的服務</label>
+              <select id="service" name="service" required>
+                <option value="">請選擇服務</option>
+                <option>洗澡美容</option>
+                <option>短時安親</option>
+                <option>商品諮詢</option>
+                <option>健康補給建議</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">毛孩狀況</label>
+              <textarea id="message" name="message" placeholder="例如：柴犬，8 公斤，第一次來店，怕吹風機。"></textarea>
+            </div>
+            <button class="btn" type="submit">送出預約</button>
+            <p id="formStatus" aria-live="polite" style="margin: 0; color: var(--mint-dark); font-weight: 800;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>毛孩家長怎麼說</h2>
+          <p>我們重視每次回饋，讓照護流程越來越細緻。</p>
+        </div>
+        <div class="review-grid">
+          <article class="review reveal">
+            <div class="stars" aria-label="五星評價">★★★★★</div>
+            <p>美容師會先問平常皮膚狀況，洗完香味很乾淨不刺鼻，狗狗回家也很放鬆。</p>
+            <strong>阿布的家長</strong>
+          </article>
+          <article class="review reveal">
+            <div class="stars" aria-label="五星評價">★★★★★</div>
+            <p>店員推薦的低敏飼料很適合我家貓，換糧過程也有提醒比例，真的很細心。</p>
+            <strong>咪醬的家長</strong>
+          </article>
+          <article class="review reveal">
+            <div class="stars" aria-label="五星評價">★★★★★</div>
+            <p>短時安親區很乾淨，接回來時還會告訴我牠今天喝水和休息狀況。</p>
+            <strong>Mocha 的家長</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>來找我們</h2>
+          <p>歡迎先來店看看環境，也可以電話詢問服務與商品庫存。</p>
+        </div>
+        <div class="contact-panel reveal">
+          <div class="contact-item">
+            <h3>地址</h3>
+            <p>台北市毛孩路 88 號 1 樓</p>
+          </div>
+          <div class="contact-item">
+            <h3>電話</h3>
+            <p>02-2345-6789</p>
+          </div>
+          <div class="contact-item">
+            <h3>社群</h3>
+            <p>@pawandpurr.petshop</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Paw & Purr 寵物生活館</span>
+      <span>用細心照顧每一隻獨一無二的毛孩</span>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((item) => observer.observe(item));
+
+    const form = document.querySelector("#bookingForm");
+    const status = document.querySelector("#formStatus");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      status.textContent = "已收到預約資料，我們會盡快與你確認。";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
