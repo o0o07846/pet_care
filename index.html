@@ -432,6 +432,69 @@
       line-height: 1.15;
     }
 
+    .appointment-calendar {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .calendar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-head strong {
+      font-size: 18px;
+    }
+
+    .calendar-head span {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .calendar-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 4px;
+      text-align: center;
+    }
+
+    .calendar-table th,
+    .calendar-table td {
+      height: 30px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .calendar-table th {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .calendar-table td {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .calendar-table .is-muted {
+      opacity: 0.28;
+    }
+
+    .calendar-table .is-weekend {
+      color: #f6e4a8;
+    }
+
+    .calendar-table .is-today {
+      color: var(--ink);
+      background: #f6e4a8;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    }
+
     .hours {
       display: grid;
       gap: 12px;
@@ -730,6 +793,72 @@
             <p class="eyebrow" style="color: #d8fff4;">歡迎來店</p>
             <h3>預約後，我們會先確認毛孩狀況與服務時間。</h3>
           </div>
+          <div class="appointment-calendar" aria-label="五月預約日曆">
+            <div class="calendar-head">
+              <strong>5 月預約日曆</strong>
+              <span>2026</span>
+            </div>
+            <table class="calendar-table">
+              <thead>
+                <tr>
+                  <th scope="col">一</th>
+                  <th scope="col">二</th>
+                  <th scope="col">三</th>
+                  <th scope="col">四</th>
+                  <th scope="col">五</th>
+                  <th scope="col">六</th>
+                  <th scope="col">日</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="is-muted"></td>
+                  <td class="is-muted"></td>
+                  <td class="is-muted"></td>
+                  <td class="is-muted"></td>
+                  <td>1</td>
+                  <td class="is-weekend">2</td>
+                  <td class="is-weekend">3</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>6</td>
+                  <td>7</td>
+                  <td>8</td>
+                  <td class="is-weekend">9</td>
+                  <td class="is-weekend">10</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>12</td>
+                  <td>13</td>
+                  <td>14</td>
+                  <td>15</td>
+                  <td class="is-weekend is-today">16</td>
+                  <td class="is-weekend">17</td>
+                </tr>
+                <tr>
+                  <td>18</td>
+                  <td>19</td>
+                  <td>20</td>
+                  <td>21</td>
+                  <td>22</td>
+                  <td class="is-weekend">23</td>
+                  <td class="is-weekend">24</td>
+                </tr>
+                <tr>
+                  <td>25</td>
+                  <td>26</td>
+                  <td>27</td>
+                  <td>28</td>
+                  <td>29</td>
+                  <td class="is-weekend">30</td>
+                  <td class="is-weekend">31</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <ul class="hours" aria-label="營業時間">
             <li><span>週一至週五</span><strong>11:00 - 21:00</strong></li>
             <li><span>週六至週日</span><strong>10:00 - 20:00</strong></li>
@@ -747,6 +876,10 @@
             <div class="field">
               <label for="phone">聯絡電話</label>
               <input id="phone" name="phone" type="tel" placeholder="0912-345-678" required>
+            </div>
+            <div class="field">
+              <label for="date">預約日期</label>
+              <input id="date" name="date" type="date" required>
             </div>
             <div class="field">
               <label for="service">想預約的服務</label>
@@ -841,6 +974,13 @@
 
     const form = document.querySelector("#bookingForm");
     const status = document.querySelector("#formStatus");
+    const dateInput = document.querySelector("#date");
+
+    if (dateInput) {
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
+      dateInput.min = localToday.toISOString().split("T")[0];
+    }
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
